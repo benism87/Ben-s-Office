@@ -36,9 +36,6 @@ const loginError = document.querySelector("#login-error") as HTMLElement;
 let office: ReturnType<typeof createOffice> | null = null;
 let bots: Map<BotId, BotRuntime> | null = null;
 let daylight: DaylightMode = "day";
-let sim: ReturnType<typeof createSimulator> | null = null;
-let demoOverrides: ReturnType<typeof createDemoOverrides> | null = null;
-let demoPanel: DemoPanelApi | null = null;
 
 const overlayEls = new Map<BotId, HTMLDivElement>();
 const tmp = new THREE.Vector3();
@@ -99,9 +96,7 @@ function syncOverlayContent(bot: BotRuntime, bubbleIds: Set<string>) {
     ico.dataset.svg = svg;
   }
   const bubble = el.querySelector(".bot-bubble") as HTMLElement;
-  const show =
-    bubbleIds.has(bot.id) &&
-    (bot.state === "working" || bot.state === "waiting" || bot.state === "error" || bot.state === "pause");
+  const show = bubbleIds.has(bot.id) && (bot.state === "working" || bot.state === "waiting" || bot.state === "error" || bot.state === "pause");
   if (show) {
     bubble.textContent = bot.text || bubbleFallback(bot.state);
     bubble.classList.remove("hidden");
@@ -118,92 +113,54 @@ function projectOverlays() {
   const h = rect.height;
   const bubbleIds = pickBubbleIds();
 
-  type Pt = { id: string; el: HTMLDivElement; ax: number; ay: number; x: number; y: number; pw: number; ph: number; hide: boolean };
-  const pts: Pt[] = [];
-
   for (const bot of bots.values()) {
     const el = overlayEls.get(bot.id);
     if (!el) continue;
     syncOverlayContent(bot, bubbleIds);
-    const stem0 = el.querySelector(".bot-stem") as HTMLElement | null;
-    if (stem0) {
-      stem0.classList.remove("leader");
-      stem0.style.height = "0px";
-      stem0.style.opacity = "0";
-      stem0.style.transform = "translateX(-50%)";
-    }
     headWorldPosition(bot, tmp);
     tmp.project(office.camera);
     const ax = (tmp.x * 0.5 + 0.5) * w;
     const ay = (-tmp.y * 0.5 + 0.5) * h;
     const hide = tmp.z > 1 || ax < -50 || ay < -50 || ax > w + 50 || ay > h + 50;
-
     el.style.opacity = hide ? "0" : "1";
     el.style.transform = `translate(${ax}px, ${ay}px) translate(-50%, -100%)`;
-    const bw = Math.max(el.offsetWidth, 56);
-    const bh = Math.max(el.offsetHeight, 22);
-    pts.push({ id: bot.id, el, ax, ay, x: ax, y: ay, pw: bw, ph: bh, hide });
-  }
-
-  // Simple collision avoidance for labels
-  for (let i = 0; i < pts.length; i++) {
-    for (let j = i + 1; j < pts.length; j++) {
-      const a = pts[i], b = pts[j];
-      if (a.hide || b.hide) continue;
-      const overlapX = Math.min(a.x + a.pw / 2, b.x + b.pw / 2) - Math.max(a.x - a.pw / 2, b.x - b.pw / 2);
-      const overlapY = Math.min(a.y, b.y) - Math.max(a.y - a.ph, b.y - b.ph);
-      if (overlapX > 0 && overlapY > 0) {
-        if (a.y < b.y) a.y -= overlapY + 4;
-        else b.y -= overlapY + 4;
-      }
-    }
-  }
-
-  for (const p of pts) {
-    if (p.hide) continue;
-    p.el.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -100%)`;
   }
 }
 
-let lastSnapshot: any = null;
-
 function applySnapshot(data: any) {
   if (!bots || !office) return;
-  lastSnapshot = data;
 
-  if (!sim?.active) {
-    let working = 0, waiting = 0, idle = 0;
-    for (const member of TEAM) {
-      const bot = bots.get(member.id)!;
-      const aliasKeys = Object.entries(AGENT_ALIASES).filter(([, id]) => id === member.id).map(([k]) => k);
-      const remote = data.agents[member.id] || data.agents[Object.keys(data.agents).find((k) => {
-        const lk = k.toLowerCase();
-        return lk === member.id.toLowerCase() || lk === member.label.toLowerCase() || aliasKeys.includes(lk);
-      }) || ""];
-      if (!remote || remote.updatedAt === 0) {
-        applyBotStatus(bot, "idle", "", office.scene);
-        idle++;
-        continue;
-      }
-      const allowed: VisualState[] = ["working", "waiting", "error", "done", "idle", "pause"];
-      const state = (allowed.includes(remote.state as VisualState) ? remote.state : "idle") as VisualState;
-      const handoff = /übergabe|handoff|leitung/i.test(remote.text || "");
-      applyBotStatus(bot, state, remote.text || "", office.scene, { handoff });
-      if (state === "working") working++;
-      else if (state === "waiting") waiting++;
-      else idle++;
+  let working = 0, waiting = 0, idle = 0;
+  for (const member of TEAM) {
+    const bot = bots.get(member.id)!;
+    const aliasKeys = Object.entries(AGENT_ALIASES).filter(([, id]) => id === member.id).map(([k]) => k);
+    const remote = data.agents?.[member.id] || data.agents?.[Object.keys(data.agents || {}).find((k) => {
+      const lk = k.toLowerCase();
+      return lk === member.id.toLowerCase() || lk === member.label.toLowerCase() || aliasKeys.includes(lk);
+    }) || ""];
+    if (!remote || remote.updatedAt === 0) {
+      applyBotStatus(bot, "idle", "", office.scene);
+      idle++;
+      continue;
     }
-    livePill.textContent = `${working} working · ${waiting} waiting · ${idle} idle`;
+    const allowed: VisualState[] = ["working", "waiting", "error", "done", "idle", "pause"];
+    const state = (allowed.includes(remote.state as VisualState) ? remote.state : "idle") as VisualState;
+    applyBotStatus(bot, state, remote.text || "", office.scene);
+    if (state === "working") working++;
+    else if (state === "waiting") waiting++;
+    else idle++;
   }
+  if (livePill) livePill.textContent = `${working} working · ${waiting} waiting · ${idle} idle`;
 
-  // Usage
-  const u = data.usage;
-  if (u.remainingPercent == null && !u.remainingLabel) {
-    usageMain.textContent = "no data yet";
-    usageMeta.textContent = "";
-  } else {
-    usageMain.textContent = u.remainingLabel || (u.remainingPercent != null ? `${u.remainingPercent}% left` : "no data yet");
-    usageMeta.textContent = u.updatedAt ? `as of ${new Date(u.updatedAt).toLocaleTimeString()}` : "";
+  const u = data.usage || {};
+  if (usageMain) {
+    if (u.remainingPercent == null && !u.remainingLabel) {
+      usageMain.textContent = "no data yet";
+      if (usageMeta) usageMeta.textContent = "";
+    } else {
+      usageMain.textContent = u.remainingLabel || (u.remainingPercent != null ? `${u.remainingPercent}% left` : "no data yet");
+      if (usageMeta) usageMeta.textContent = u.updatedAt ? `as of ${new Date(u.updatedAt).toLocaleTimeString()}` : "";
+    }
   }
 }
 
@@ -219,24 +176,26 @@ async function poll() {
 function init() {
   office = createOffice(canvas);
   bots = createBots(office.scene);
-  setLeisureSpots(office.amenities.leisureSpots);
+  if (office.amenities?.leisureSpots) setLeisureSpots(office.amenities.leisureSpots);
   ensureOverlays();
 
   daylight = resolveDaylight(safeStorage("get"));
-  const applyDaylight = () => {
-    office?.setDaylight(daylight);
-    document.body.dataset.daylight = daylight;
-  };
-  applyDaylight();
+  office.setDaylight(daylight);
+  document.body.dataset.daylight = daylight;
 
-  // Only Night button
+  // Only Night button – DE and Simulate removed
   const btnTheme = document.createElement("button");
   btnTheme.className = "theme-btn";
   btnTheme.textContent = "Night";
+  btnTheme.style.position = "absolute";
+  btnTheme.style.bottom = "16px";
+  btnTheme.style.right = "16px";
+  btnTheme.style.zIndex = "10";
   btnTheme.addEventListener("click", () => {
     daylight = toggleDaylight(daylight);
     safeStorage("set", daylight);
-    applyDaylight();
+    office?.setDaylight(daylight);
+    document.body.dataset.daylight = daylight;
   });
   document.body.appendChild(btnTheme);
 
@@ -247,8 +206,8 @@ function init() {
     if (bots && office) {
       for (const bot of bots.values()) updateBotMotion(bot, dt);
       updateIdleLeisure(bots, now);
-      updateResearchScreens(office.researchScreens, now / 1000);
-      blinkServers(office.serverLights, now / 1000);
+      if (office.researchScreens) updateResearchScreens(office.researchScreens, now / 1000);
+      if (office.serverLights) blinkServers(office.serverLights, now / 1000);
       office.tick(dt, now);
       office.render();
       projectOverlays();
