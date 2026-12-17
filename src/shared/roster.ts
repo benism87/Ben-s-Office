@@ -109,7 +109,7 @@ export const TEAM: TeamMember[] = [
     id: "Mama",
     label: "Mama",
     agentUuid: "00000000-0000-4000-8000-000000000002",
-    color: 0xec4899,
+    color: 0xec4898,
     department: "Chief of Staff",
     theme: "secretariat",
     accessory: "folder",
