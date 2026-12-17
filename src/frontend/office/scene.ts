@@ -18,16 +18,7 @@ function mat(color: number, opts: Partial<THREE.MeshStandardMaterialParameters> 
   });
 }
 
-function box(
-  w: number,
-  h: number,
-  d: number,
-  color: number,
-  x: number,
-  y: number,
-  z: number,
-  opts: Partial<THREE.MeshStandardMaterialParameters> = {},
-) {
+function box(w: number, h: number, d: number, color: number, x: number, y: number, z: number, opts: Partial<THREE.MeshStandardMaterialParameters> = {}) {
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(color, opts));
   m.position.set(x, y, z);
   m.castShadow = true;
@@ -92,17 +83,11 @@ function carpetLabel(getText: () => string, free = false): THREE.Mesh {
 
 function plant(x: number, z: number, scale = 1): THREE.Group {
   const g = new THREE.Group();
-  const pot = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.15 * scale, 0.19 * scale, 0.22 * scale, 12),
-    mat(0xb8956a, { roughness: 0.7 }),
-  );
+  const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.15 * scale, 0.19 * scale, 0.22 * scale, 12), mat(0xb8956a, { roughness: 0.7 }));
   pot.position.y = 0.11 * scale;
   pot.castShadow = true;
   g.add(pot);
-  const crown = new THREE.Mesh(
-    new THREE.SphereGeometry(0.3 * scale, 16, 12),
-    mat(0x4a7c3f, { roughness: 0.75 }),
-  );
+  const crown = new THREE.Mesh(new THREE.SphereGeometry(0.3 * scale, 16, 12), mat(0x4a7c3f, { roughness: 0.75 }));
   crown.position.y = 0.45 * scale;
   crown.scale.set(1.15, 1.05, 1.15);
   crown.castShadow = true;
@@ -115,12 +100,7 @@ function chair(x: number, z: number, rotY = 0): THREE.Group {
   const g = new THREE.Group();
   g.add(box(0.42, 0.05, 0.42, 0x2a2a2a, 0, 0.44, 0));
   g.add(box(0.42, 0.46, 0.05, 0x1a1a1a, 0, 0.68, -0.18));
-  for (const [lx, lz] of [
-    [-0.14, -0.14],
-    [0.14, -0.14],
-    [-0.14, 0.14],
-    [0.14, 0.14],
-  ] as [number, number][]) {
+  for (const [lx, lz] of [[-0.14, -0.14], [0.14, -0.14], [-0.14, 0.14], [0.14, 0.14]] as [number, number][]) {
     g.add(box(0.04, 0.42, 0.04, 0x3a3a3a, lx, 0.21, lz));
   }
   g.position.set(x, 0, z);
@@ -131,21 +111,11 @@ function chair(x: number, z: number, rotY = 0): THREE.Group {
 function deskWithMonitor(x: number, z: number, rotY = 0): THREE.Group {
   const g = new THREE.Group();
   g.add(box(1.4, 0.06, 0.7, 0xc4a574, 0, 0.74, 0, { roughness: 0.65 }));
-  for (const [lx, lz] of [
-    [-0.58, -0.28],
-    [0.58, -0.28],
-    [-0.58, 0.28],
-    [0.58, 0.28],
-  ] as [number, number][]) {
+  for (const [lx, lz] of [[-0.58, -0.28], [0.58, -0.28], [-0.58, 0.28], [0.58, 0.28]] as [number, number][]) {
     g.add(box(0.055, 0.74, 0.055, 0x8b6914, lx, 0.37, lz));
   }
   g.add(box(0.58, 0.4, 0.04, 0x1e293b, 0, 1.08, -0.24));
-  g.add(
-    box(0.5, 0.32, 0.02, 0x0f172a, 0, 1.08, -0.21, {
-      emissive: 0x1a2332,
-      emissiveIntensity: 0.5,
-    }),
-  );
+  g.add(box(0.5, 0.32, 0.02, 0x0f172a, 0, 1.08, -0.21, { emissive: 0x1a2332, emissiveIntensity: 0.5 }));
   g.position.set(x, 0, z);
   g.rotation.y = rotY;
   return g;
@@ -155,25 +125,14 @@ function serverRack(x: number, z: number): THREE.Group {
   const g = new THREE.Group();
   g.add(box(0.6, 1.65, 0.5, 0x1e293b, 0, 0.82, 0));
   for (let i = 0; i < 6; i++) {
-    g.add(
-      box(0.52, 0.06, 0.02, 0x22c55e, 0, 0.38 + i * 0.21, 0.25, {
-        emissive: 0x16a34a,
-        emissiveIntensity: 0.6,
-      }),
-    );
+    g.add(box(0.52, 0.06, 0.02, 0x22c55e, 0, 0.38 + i * 0.21, 0.25, { emissive: 0x16a34a, emissiveIntensity: 0.6 }));
   }
   g.position.set(x, 0, z);
   return g;
 }
 
 function glassPanel(w: number, h: number, d: number, x: number, y: number, z: number): THREE.Mesh {
-  return box(w, h, d, 0xb8d4ea, x, y, z, {
-    transparent: true,
-    opacity: 0.3,
-    roughness: 0.1,
-    metalness: 0.15,
-    depthWrite: false,
-  });
+  return box(w, h, d, 0xb8d4ea, x, y, z, { transparent: true, opacity: 0.3, roughness: 0.1, metalness: 0.15, depthWrite: false });
 }
 
 function sofa(x: number, z: number, rotY = 0): THREE.Group {
@@ -234,29 +193,11 @@ function woodCabinet(x: number, z: number): THREE.Group {
 }
 
 function addWindow(scene: THREE.Scene, x: number, y: number, z: number, w: number, h: number) {
-  const frame = box(w + 0.08, h + 0.08, 0.06, 0x4a4035, x, y, z);
-  scene.add(frame);
-  const glass = box(w, h, 0.02, 0x6a8ab0, x, y, z + 0.02, {
-    transparent: true,
-    opacity: 0.45,
-    roughness: 0.05,
-    metalness: 0.3,
-    emissive: 0x223344,
-    emissiveIntensity: 0.3,
-  });
-  scene.add(glass);
+  scene.add(box(w + 0.08, h + 0.08, 0.06, 0x4a4035, x, y, z));
+  scene.add(box(w, h, 0.02, 0x6a8ab0, x, y, z + 0.02, { transparent: true, opacity: 0.45, roughness: 0.05, metalness: 0.3, emissive: 0x223344, emissiveIntensity: 0.3 }));
 }
 
-function buildModuleDecor(
-  scene: THREE.Scene,
-  mod: OfficeModule,
-  dash: { canvas: HTMLCanvasElement; tex: THREE.CanvasTexture } | undefined,
-  sinks: {
-    serverLights: THREE.Mesh[];
-    researchScreens: THREE.Mesh[];
-    animators: Array<(t: number) => void>;
-  },
-) {
+function buildModuleDecor(scene: THREE.Scene, mod: OfficeModule, dash: { canvas: HTMLCanvasElement; tex: THREE.CanvasTexture } | undefined, sinks: { serverLights: THREE.Mesh[]; researchScreens: THREE.Mesh[]; animators: Array<(t: number) => void> }) {
   const c = moduleCenter(mod);
   const half = MODULE_SIZE * 0.35;
   const member = TEAM.find((t) => t.moduleId === mod.id);
@@ -280,10 +221,7 @@ function buildModuleDecor(
     scene.add(chair(c.x - 0.5, c.z + 0.95, Math.PI));
     if (dash) {
       const panel = box(2.3, 1.4, 0.08, 0x1e293b, 0, 1.45, 0);
-      const screen = new THREE.Mesh(
-        new THREE.PlaneGeometry(2.1, 1.2),
-        new THREE.MeshBasicMaterial({ map: dash.tex, toneMapped: false }),
-      );
+      const screen = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 1.2), new THREE.MeshBasicMaterial({ map: dash.tex, toneMapped: false }));
       screen.position.set(0, 1.45, 0.05);
       const grp = new THREE.Group();
       grp.add(panel);
@@ -294,8 +232,7 @@ function buildModuleDecor(
     const rack = serverRack(c.x - 1.4, c.z - 0.9);
     scene.add(rack);
     for (const led of rack.children) {
-      if ((led as THREE.Mesh).isMesh && (led as THREE.Mesh).position.z > 0.2)
-        sinks.serverLights.push(led as THREE.Mesh);
+      if ((led as THREE.Mesh).isMesh && (led as THREE.Mesh).position.z > 0.2) sinks.serverLights.push(led as THREE.Mesh);
     }
     scene.add(plant(c.x + 1.3, c.z + 1.05, 0.8));
   } else if (mod.kind === "meeting") {
@@ -346,15 +283,8 @@ export interface OfficeHandles {
   tick: (dt: number, now: number) => void;
 }
 
-function addWallPlaque(
-  scene: THREE.Scene,
-  getLabel: () => string,
-  opts: { x: number; y: number; z: number; w: number; h: number },
-) {
-  const plate = box(opts.w + 0.08, opts.h + 0.08, 0.04, 0xd8dde4, opts.x, opts.y, opts.z - 0.01, {
-    roughness: 0.55,
-    metalness: 0.08,
-  });
+function addWallPlaque(scene: THREE.Scene, getLabel: () => string, opts: { x: number; y: number; z: number; w: number; h: number }) {
+  const plate = box(opts.w + 0.08, opts.h + 0.08, 0.04, 0xd8dde4, opts.x, opts.y, opts.z - 0.01, { roughness: 0.55, metalness: 0.08 });
   scene.add(plate);
   const c = document.createElement("canvas");
   const vertical = opts.h > opts.w;
@@ -383,10 +313,7 @@ function addWallPlaque(
     }
     tex.needsUpdate = true;
   });
-  const mesh = new THREE.Mesh(
-    new THREE.PlaneGeometry(opts.w, opts.h),
-    new THREE.MeshBasicMaterial({ map: tex }),
-  );
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(opts.w, opts.h), new THREE.MeshBasicMaterial({ map: tex }));
   mesh.position.set(opts.x, opts.y, opts.z);
   scene.add(mesh);
 }
@@ -426,10 +353,7 @@ export function createOffice(canvas: HTMLCanvasElement): OfficeHandles {
   point2.position.set(centerX + 4, 2.0, centerZ + 3);
   scene.add(point2);
 
-  const floor = new THREE.Mesh(
-    new THREE.PlaneGeometry(width + 1, depth + 1),
-    new THREE.MeshStandardMaterial({ map: woodFloorTexture(), roughness: 0.75 }),
-  );
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(width + 1, depth + 1), new THREE.MeshStandardMaterial({ map: woodFloorTexture(), roughness: 0.75 }));
   floor.rotation.x = -Math.PI / 2;
   floor.position.set(centerX, 0, centerZ);
   floor.receiveShadow = true;
@@ -437,11 +361,97 @@ export function createOffice(canvas: HTMLCanvasElement): OfficeHandles {
 
   const wallH = 2.6;
   const wallMat = mat(0x3a3530, { roughness: 0.9 });
-  const backWall = new THREE.Mesh(new THREE.BoxGeometry(width + 0.4, wallH, 0.15), wallMat);
-  backWall.position.set(centerX, wallH / 2, bounds.minZ - 0.1);
-  scene.add(backWall);
-  const sideWall = new THREE.Mesh(new THREE.BoxGeometry(0.15, wallH, depth + 0.4), wallMat);
-  sideWall.position.set(bounds.minX - 0.1, wallH / 2, centerZ);
-  scene.add(sideWall);
+  scene.add(new THREE.Mesh(new THREE.BoxGeometry(width + 0.4, wallH, 0.15), wallMat)).position.set(centerX, wallH / 2, bounds.minZ - 0.1);
+  scene.add(new THREE.Mesh(new THREE.BoxGeometry(0.15, wallH, depth + 0.4), wallMat)).position.set(bounds.minX - 0.1, wallH / 2, centerZ);
 
-  addWindow(scene, centerX - 3.5, 1.6, 
+  addWindow(scene, centerX - 3.5, 1.6, bounds.minZ + 0.05, 1.8, 1.1);
+  addWindow(scene, centerX + 2.5, 1.6, bounds.minZ + 0.05, 1.6, 1.0);
+  addWindow(scene, bounds.minX + 0.05, 1.55, centerZ - 1.5, 1.4, 1.0);
+
+  for (const mod of MODULES) {
+    const c = moduleCenter(mod);
+    const carpet = new THREE.Mesh(new THREE.PlaneGeometry(MODULE_SIZE * 0.92, MODULE_SIZE * 0.92), mat(mod.carpet, { roughness: 0.92 }));
+    carpet.rotation.x = -Math.PI / 2;
+    carpet.position.set(c.x, 0.01, c.z);
+    scene.add(carpet);
+    const label = carpetLabel(() => mod.label, mod.kind === "free");
+    label.position.set(c.x, 0.02, c.z + MODULE_SIZE * 0.28);
+    scene.add(label);
+  }
+
+  const sinks = { serverLights: [] as THREE.Mesh[], researchScreens: [] as THREE.Mesh[], animators: [] as Array<(t: number) => void> };
+  let dash: { canvas: HTMLCanvasElement; tex: THREE.CanvasTexture } | undefined;
+
+  for (const mod of MODULES) {
+    buildModuleDecor(scene, mod, dash, sinks);
+  }
+
+  addWallPlaque(scene, () => "MY BOTS", { x: centerX, y: 1.9, z: bounds.minZ + 0.02, w: 2.4, h: 0.65 });
+
+  const amenities = createAmenities(scene);
+
+  function setDaylight(mode: DaylightMode) {
+    const p = DAYLIGHT_PRESETS[mode];
+    scene.background = new THREE.Color(p.background);
+    hemi.color.set(p.hemiSky);
+    hemi.groundColor.set(p.hemiGround);
+    hemi.intensity = p.hemi;
+    sun.color.set(p.sunColor);
+    sun.intensity = p.sun;
+    fill.intensity = p.fill;
+    renderer.toneMappingExposure = p.exposure;
+  }
+
+  function resize() {
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    renderer.setSize(w, h, false);
+    const aspect = w / h;
+    const view = Math.max(width, depth) * 0.65;
+    camera.left = -view * aspect;
+    camera.right = view * aspect;
+    camera.top = view;
+    camera.bottom = -view;
+    camera.updateProjectionMatrix();
+  }
+
+  function refreshLabels() {
+    for (const repaint of labelRepainters) repaint();
+  }
+
+  setDaylight("day");
+  resize();
+
+  return {
+    scene,
+    camera,
+    renderer,
+    researchScreens: sinks.researchScreens,
+    serverLights: sinks.serverLights,
+    amenities,
+    setUsageTexture: () => {},
+    setDaylight,
+    setDashboard: () => {},
+    refreshLabels,
+    resize,
+    render: () => renderer.render(scene, camera),
+    dispose: () => renderer.dispose(),
+    tick: (dt, now) => {
+      for (const anim of sinks.animators) anim(now);
+    },
+  };
+}
+
+export function updateResearchScreens(screens: THREE.Mesh[], t: number) {
+  for (const screen of screens) {
+    const mat = screen.material as THREE.MeshStandardMaterial;
+    if (mat.emissive) mat.emissiveIntensity = 0.3 + Math.sin(t * 2) * 0.15;
+  }
+}
+
+export function blinkServers(lights: THREE.Mesh[], t: number) {
+  for (const light of lights) {
+    const mat = light.material as THREE.MeshStandardMaterial;
+    if (mat.emissive) mat.emissiveIntensity = 0.4 + Math.sin(t * 3 + light.position.y) * 0.3;
+  }
+}
