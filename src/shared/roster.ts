@@ -1,6 +1,6 @@
 /**
  * Büro-Raster & Team – Single Source of Truth
- * Customized for SotSot, Mama (Chief of Staff), PAPA, Presales
+ * Display names customized for SotSot, Mama, PAPA, Presales
  */
 
 export const MODULE_SIZE = 3.5;
@@ -39,10 +39,7 @@ export const MODULES: OfficeModule[] = [
 export function moduleCenter(mod: OfficeModule): { x: number; z: number } {
   const x0 = -((GRID_COLS - 1) * MODULE_SIZE) / 2;
   const z0 = -((GRID_ROWS - 1) * MODULE_SIZE) / 2;
-  return {
-    x: x0 + mod.col * MODULE_SIZE,
-    z: z0 + mod.row * MODULE_SIZE,
-  };
+  return { x: x0 + mod.col * MODULE_SIZE, z: z0 + mod.row * MODULE_SIZE };
 }
 
 export function getModule(id: string): OfficeModule {
@@ -57,19 +54,16 @@ export function officeBounds() {
   let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
   for (const m of MODULES) {
     const c = moduleCenter(m);
-    minX = Math.min(minX, c.x - half);
-    maxX = Math.max(maxX, c.x + half);
-    minZ = Math.min(minZ, c.z - half);
-    maxZ = Math.max(maxZ, c.z + half);
+    minX = Math.min(minX, c.x - half); maxX = Math.max(maxX, c.x + half);
+    minZ = Math.min(minZ, c.z - half); maxZ = Math.max(maxZ, c.z + half);
   }
   return { minX: minX - pad, maxX: maxX + pad, minZ: minZ - pad, maxZ: maxZ + pad };
 }
 
-export type BotId = "SotSot" | "Mama" | "PAPA" | "Presales";
+export type BotId = "Jarvis" | "Postfach" | "Recherche" | "SmartHome" | "Netzwerk" | "Bilder" | "3D Druck" | "Update" | "Sekretärin" | "Entwicklung";
 
-export type Accessory = "headset" | "folder" | "palette" | "refresh";
-
-export type WorkplaceTheme = "lead" | "secretariat" | "atelier" | "updates";
+export type Accessory = "headset" | "envelope" | "magnifier" | "bulb" | "router" | "palette" | "caliper" | "refresh" | "folder" | "code";
+export type WorkplaceTheme = "lead" | "mail" | "research" | "home" | "network" | "atelier" | "workshop" | "updates" | "secretariat" | "dev";
 
 export interface TeamMember {
   id: BotId;
@@ -85,62 +79,23 @@ export interface TeamMember {
 }
 
 export const AGENT_ALIASES: Record<string, BotId> = {
-  sotsot: "SotSot",
-  mama: "Mama",
-  papa: "PAPA",
-  presales: "Presales",
-  "presales report": "Presales",
+  jarvis: "Jarvis", sotsot: "Jarvis",
+  postfach: "Postfach",
+  recherche: "Recherche", research: "Recherche",
+  smarthome: "SmartHome",
+  netzwerk: "Netzwerk",
+  bilder: "Bilder",
+  "3d druck": "3D Druck",
+  update: "Update", presales: "Update",
+  sekretärin: "Sekretärin", mama: "Sekretärin",
+  entwicklung: "Entwicklung", papa: "Entwicklung",
 };
 
 export const TEAM: TeamMember[] = [
-  {
-    id: "SotSot",
-    label: "SotSot",
-    agentUuid: "00000000-0000-4000-8000-000000000001",
-    color: 0x3b82f6,
-    department: "Operations",
-    theme: "lead",
-    accessory: "headset",
-    moduleId: "lead",
-    loungeModuleId: "lounge-l",
-    loungeOffset: { x: -0.85, z: 0.4 },
-  },
-  {
-    id: "Mama",
-    label: "Mama",
-    agentUuid: "00000000-0000-4000-8000-000000000002",
-    color: 0xec4898,
-    department: "Chief of Staff",
-    theme: "secretariat",
-    accessory: "folder",
-    moduleId: "hq",
-    loungeModuleId: "lounge-l",
-    loungeOffset: { x: 0.65, z: 0.45 },
-  },
-  {
-    id: "PAPA",
-    label: "PAPA",
-    agentUuid: "00000000-0000-4000-8000-000000000003",
-    color: 0x10b981,
-    department: "Events & Sales",
-    theme: "atelier",
-    accessory: "palette",
-    moduleId: "atelier",
-    loungeModuleId: "lounge-r",
-    loungeOffset: { x: -0.7, z: 0.5 },
-  },
-  {
-    id: "Presales",
-    label: "Presales Report",
-    agentUuid: "00000000-0000-4000-8000-000000000004",
-    color: 0xf59e0b,
-    department: "Reporting",
-    theme: "updates",
-    accessory: "refresh",
-    moduleId: "free-1",
-    loungeModuleId: "lounge-r",
-    loungeOffset: { x: 0.85, z: -0.55 },
-  },
+  { id: "Jarvis", label: "SotSot", agentUuid: "00000000-0000-4000-8000-000000000001", color: 0x3b82f6, department: "Operations", theme: "lead", accessory: "headset", moduleId: "lead", loungeModuleId: "lounge-l", loungeOffset: { x: -0.85, z: 0.4 } },
+  { id: "Sekretärin", label: "Mama", agentUuid: "00000000-0000-4000-8000-000000000009", color: 0xec4899, department: "Chief of Staff", theme: "secretariat", accessory: "folder", moduleId: "hq", loungeModuleId: "lounge-l", loungeOffset: { x: 0.65, z: 0.45 } },
+  { id: "Entwicklung", label: "PAPA", agentUuid: "00000000-0000-4000-8000-000000000010", color: 0x10b981, department: "Events & Sales", theme: "dev", accessory: "code", moduleId: "atelier", loungeModuleId: "lounge-r", loungeOffset: { x: -0.7, z: 0.5 } },
+  { id: "Update", label: "Presales", agentUuid: "00000000-0000-4000-8000-000000000008", color: 0xf59e0b, department: "Reporting", theme: "updates", accessory: "refresh", moduleId: "free-1", loungeModuleId: "lounge-r", loungeOffset: { x: 0.85, z: -0.55 } },
 ];
 
 export const KNOWN_AGENTS: readonly string[] = TEAM.map((t) => t.id);
@@ -149,24 +104,15 @@ export function findMember(name: string): TeamMember | undefined {
   const key = name.trim().toLowerCase();
   const aliased = AGENT_ALIASES[key];
   if (aliased) return TEAM.find((t) => t.id === aliased);
-  const byId = TEAM.find((t) => t.id.toLowerCase() === key);
-  if (byId) return byId;
-  return TEAM.find((t) => t.label.toLowerCase() === key);
+  return TEAM.find((t) => t.id.toLowerCase() === key || t.label.toLowerCase() === key);
 }
 
 export function normalizeAgentName(name: string): string {
-  const m = findMember(name);
-  return m?.id ?? name.trim();
+  return findMember(name)?.id ?? name.trim();
 }
 
-export function deskPosition(member: TeamMember): { x: number; z: number } {
-  return moduleCenter(getModule(member.moduleId));
-}
-
-export function loungePosition(member: TeamMember): { x: number; z: number } {
+export function deskPosition(member: TeamMember) { return moduleCenter(getModule(member.moduleId)); }
+export function loungePosition(member: TeamMember) {
   const c = moduleCenter(getModule(member.loungeModuleId));
-  return {
-    x: c.x + member.loungeOffset.x,
-    z: c.z + member.loungeOffset.z,
-  };
+  return { x: c.x + member.loungeOffset.x, z: c.z + member.loungeOffset.z };
 }
