@@ -39,203 +39,118 @@ function accessoryMesh(kind: TeamMember["accessory"]): THREE.Object3D {
     band.rotation.z = Math.PI / 2;
     band.position.y = 0.7;
     g.add(band);
-    g.add(
-      new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 8), matte(0xf97316))
-        .translateX(-0.18)
-        .translateY(0.6),
-    );
-    g.add(
-      new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 8), matte(0xf97316))
-        .translateX(0.18)
-        .translateY(0.6),
-    );
+    g.add(new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 8), matte(0xf97316)).translateX(-0.18).translateY(0.6));
+    g.add(new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 8), matte(0xf97316)).translateX(0.18).translateY(0.6));
   } else if (kind === "envelope") {
-    const e = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.12, 0.03), matte(0xf1f5f9));
-    e.position.set(0.24, 0.38, 0.18);
-    g.add(e);
+    g.add(new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.02, 0.15), matte(0xfbbf24)).translateY(0.55));
   } else if (kind === "magnifier") {
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.018, 8, 16), matte(0xe2e8f0));
-    ring.position.set(0.26, 0.4, 0.16);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.018, 8, 16), matte(0x38bdf8));
+    ring.position.y = 0.62;
     g.add(ring);
   } else if (kind === "bulb") {
-    const bulb = new THREE.Mesh(
-      new THREE.SphereGeometry(0.07, 12, 10),
-      matte(0xfde68a, {
-        emissive: 0xfbbf24,
-        emissiveIntensity: 0.35,
-      }),
-    );
-    bulb.position.set(0.24, 0.48, 0.14);
-    g.add(bulb);
+    g.add(new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), matte(0xfde047, { emissive: 0xfde047, emissiveIntensity: 0.4 })).translateY(0.65));
   } else if (kind === "router") {
-    const r = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.06, 0.12), matte(0x475569));
-    r.position.set(0.24, 0.36, 0.16);
-    g.add(r);
+    g.add(new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.08, 0.1), matte(0x22c55e)).translateY(0.58));
   } else if (kind === "palette") {
-    const p = new THREE.Mesh(new THREE.CircleGeometry(0.09, 16), matte(0xf8fafc));
-    p.rotation.x = -Math.PI / 2.4;
-    p.position.set(0.24, 0.36, 0.16);
-    g.add(p);
+    g.add(new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.03, 0.14), matte(0xa855f7)).translateY(0.55));
   } else if (kind === "caliper") {
-    const bar = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.025, 0.03), matte(0xe2e8f0));
-    bar.position.set(0.24, 0.38, 0.16);
-    g.add(bar);
+    g.add(new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.03, 0.04), matte(0x94a3b8)).translateY(0.55));
   } else if (kind === "refresh") {
-    const ring = new THREE.Mesh(
-      new THREE.TorusGeometry(0.08, 0.018, 8, 18, Math.PI * 1.55),
-      matte(0x0ea5e9, { emissive: 0x0284c7, emissiveIntensity: 0.25 }),
-    );
-    ring.position.set(0.26, 0.42, 0.16);
-    g.add(ring);
-    const tip = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.07, 6), matte(0x38bdf8));
-    tip.position.set(0.33, 0.48, 0.16);
-    tip.rotation.z = -0.8;
-    g.add(tip);
+    g.add(new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.015, 6, 12, Math.PI * 1.5), matte(0xf59e0b)).translateY(0.62));
   } else if (kind === "folder") {
-    const f = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.14, 0.04), matte(0xf59e0b));
-    f.position.set(0.24, 0.38, 0.16);
-    g.add(f);
-    const tab = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.035, 0.015), matte(0xf8fafc));
-    tab.position.set(0.21, 0.47, 0.18);
-    g.add(tab);
+    g.add(new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.04, 0.13), matte(0xec4899)).translateY(0.55));
   } else if (kind === "code") {
-    const left = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.14, 0.03), matte(0xa5b4fc));
-    left.position.set(0.18, 0.42, 0.16);
-    left.rotation.z = 0.45;
-    g.add(left);
-    const left2 = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.14, 0.03), matte(0xa5b4fc));
-    left2.position.set(0.18, 0.32, 0.16);
-    left2.rotation.z = -0.45;
-    g.add(left2);
-    const slash = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.2, 0.03), matte(0x818cf8));
-    slash.position.set(0.28, 0.38, 0.16);
-    slash.rotation.z = -0.45;
-    g.add(slash);
-    const right = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.14, 0.03), matte(0xa5b4fc));
-    right.position.set(0.38, 0.42, 0.16);
-    right.rotation.z = -0.45;
-    g.add(right);
-    const right2 = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.14, 0.03), matte(0xa5b4fc));
-    right2.position.set(0.38, 0.32, 0.16);
-    right2.rotation.z = 0.45;
-    g.add(right2);
+    g.add(new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.03, 0.12), matte(0x4f46e5)).translateY(0.55));
   }
   return g;
 }
 
 function buildBlob(member: TeamMember): THREE.Group {
   const g = new THREE.Group();
-  const bodyMat = matte(member.color);
-  const skin = matte(0xffd7b5, { roughness: 0.65 });
-  const dark = matte(0x2a2a2a);
+  const bodyColor = member.color;
+  const skin = 0xffdbac;
 
-  const legGeo = new THREE.CylinderGeometry(0.07, 0.08, 0.38, 10);
-  const leftLeg = new THREE.Mesh(legGeo, dark);
-  leftLeg.position.set(-0.09, 0.19, 0);
-  leftLeg.castShadow = true;
-  g.add(leftLeg);
-  const rightLeg = new THREE.Mesh(legGeo, dark);
-  rightLeg.position.set(0.09, 0.19, 0);
-  rightLeg.castShadow = true;
-  g.add(rightLeg);
+  // Legs
+  const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.08, 0.42, 8), matte(0x1e293b));
+  legL.position.set(-0.09, 0.21, 0);
+  g.add(legL);
+  const legR = legL.clone();
+  legR.position.x = 0.09;
+  g.add(legR);
 
-  const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.42, 12), bodyMat);
-  torso.position.y = 0.52;
-  torso.castShadow = true;
+  // Torso
+  const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.38, 10), matte(bodyColor));
+  torso.position.y = 0.58;
   g.add(torso);
 
-  const armGeo = new THREE.CylinderGeometry(0.05, 0.055, 0.32, 8);
-  const leftArm = new THREE.Mesh(armGeo, bodyMat);
-  leftArm.position.set(-0.22, 0.52, 0);
-  leftArm.rotation.z = 0.25;
-  leftArm.castShadow = true;
-  g.add(leftArm);
-  const rightArm = new THREE.Mesh(armGeo, bodyMat);
-  rightArm.position.set(0.22, 0.52, 0);
-  rightArm.rotation.z = -0.25;
-  rightArm.castShadow = true;
-  g.add(rightArm);
+  // Arms
+  const armL = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.05, 0.36, 8), matte(skin));
+  armL.position.set(-0.22, 0.58, 0);
+  armL.rotation.z = 0.15;
+  g.add(armL);
+  const armR = armL.clone();
+  armR.position.x = 0.22;
+  armR.rotation.z = -0.15;
+  g.add(armR);
 
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 12), skin);
-  head.position.y = 0.82;
-  head.castShadow = true;
+  // Head
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 10), matte(skin));
+  head.position.y = 0.92;
   g.add(head);
 
-  const eyeWhite = matte(0xffffff, { roughness: 0.4 });
-  const pupil = matte(0x1a1a1a);
-  for (const sx of [-0.06, 0.06]) {
-    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 8), eyeWhite);
-    eye.position.set(sx, 0.84, 0.15);
-    g.add(eye);
-    const p = new THREE.Mesh(new THREE.SphereGeometry(0.02, 8, 6), pupil);
-    p.position.set(sx, 0.84, 0.19);
-    g.add(p);
-  }
+  // Eyes
+  const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.025, 6, 6), matte(0x1e293b));
+  eyeL.position.set(-0.055, 0.94, 0.13);
+  g.add(eyeL);
+  const eyeR = eyeL.clone();
+  eyeR.position.x = 0.055;
+  g.add(eyeR);
 
-  const hair = new THREE.Mesh(
-    new THREE.SphereGeometry(0.19, 12, 10),
-    matte(0x3a2a1a, { roughness: 0.8 }),
-  );
-  hair.scale.set(1, 0.55, 1);
-  hair.position.y = 0.92;
+  // Simple hair
+  const hair = new THREE.Mesh(new THREE.SphereGeometry(0.15, 10, 8, 0, Math.PI * 2, 0, Math.PI / 2), matte(0x3f2e1f));
+  hair.position.y = 0.98;
   g.add(hair);
 
   g.add(accessoryMesh(member.accessory));
   return g;
 }
 
-let leisureSpots: LeisureSpot[] = [];
+const leisureSpots: LeisureSpot[] = [];
 
 export function setLeisureSpots(spots: LeisureSpot[]) {
-  leisureSpots = spots;
-}
-
-function pickLeisureSpot(preferKind?: LeisureSpot["kind"]): LeisureSpot | null {
-  if (!leisureSpots.length) return null;
-  const preferred = preferKind ? leisureSpots.filter((s) => s.kind === preferKind) : [];
-  const pool = preferred.length ? preferred : leisureSpots;
-  return pool[Math.floor(Math.random() * pool.length)];
+  leisureSpots.length = 0;
+  leisureSpots.push(...spots);
 }
 
 function sendToDesk(bot: BotRuntime) {
-  const desk = deskPosition(bot.member);
-  bot.target.set(desk.x, 0, desk.z + 0.55);
-  bot.walking = true;
-  bot.seated = false;
+  const d = deskPosition(bot.member);
+  bot.target.set(d.x, 0, d.z);
   bot.leisureId = null;
   bot.leisureUntil = 0;
 }
 
 function sendToLeisure(bot: BotRuntime, now = performance.now()) {
-  const spot = pickLeisureSpot("coffee") ?? pickLeisureSpot();
-  if (spot) {
-    bot.leisureId = spot.id;
-    bot.leisureUntil = now + 10000 + Math.random() * 14000;
-    bot.target.set(spot.x, 0, spot.z);
-  } else {
-    const lp = loungePosition(bot.member);
-    bot.leisureId = "lounge-home";
-    bot.leisureUntil = now + 12000;
-    bot.target.set(lp.x, 0, lp.z);
-  }
-  bot.walking = true;
-  bot.seated = false;
+  if (!leisureSpots.length) return;
+  const spot = leisureSpots[Math.floor(Math.random() * leisureSpots.length)];
+  bot.target.set(spot.x, 0, spot.z);
+  bot.leisureId = spot.id;
+  bot.leisureUntil = now + 12000 + Math.random() * 18000;
 }
 
 export function createBots(scene: THREE.Scene): Map<BotId, BotRuntime> {
-  const map = new Map<BotId, BotRuntime>();
+  const bots = new Map<BotId, BotRuntime>();
   for (const member of TEAM) {
     const group = buildBlob(member);
     const desk = deskPosition(member);
-    group.position.set(desk.x, 0, desk.z + 0.55);
+    group.position.set(desk.x, 0, desk.z);
     scene.add(group);
-    map.set(member.id, {
+    bots.set(member.id, {
       id: member.id,
       member,
       group,
       state: "idle",
       text: "",
-      target: new THREE.Vector3(desk.x, 0, desk.z + 0.55),
+      target: new THREE.Vector3(desk.x, 0, desk.z),
       walking: false,
       seated: false,
       handoff: false,
@@ -243,31 +158,23 @@ export function createBots(scene: THREE.Scene): Map<BotId, BotRuntime> {
       leisureUntil: 0,
     });
   }
-  return map;
+  return bots;
 }
 
-type StatusListener = (bot: BotRuntime, state: VisualState, text: string) => void;
-let statusListener: StatusListener | null = null;
-
-export function onBotStatus(fn: StatusListener | null) {
+let statusListener: ((bot: BotRuntime, state: VisualState, text: string) => void) | null = null;
+export function onBotStatus(fn: typeof statusListener) {
   statusListener = fn;
 }
 
-export function applyBotStatus(
-  bot: BotRuntime,
-  state: VisualState,
-  text: string,
-  _scene: THREE.Scene,
-  opts: { handoff?: boolean } = {},
-) {
+export function applyBotStatus(bot: BotRuntime, state: VisualState, text: string, scene: THREE.Scene, opts: { handoff?: boolean } = {}) {
   const prev = bot.state;
   bot.state = state;
   bot.text = text;
   statusListener?.(bot, state, text);
   bot.handoff = !!opts.handoff;
 
-  if (state === "pause") {
-    if (prev !== "pause" || !bot.leisureId) {
+  if (state === "pause" || state === "idle") {
+    if (prev !== state || !bot.leisureId) {
       sendToLeisure(bot);
     }
     return;
@@ -297,7 +204,7 @@ export function updateBotMotion(bot: BotRuntime, dt: number) {
 export function updateIdleLeisure(bots: Map<BotId, BotRuntime>, now: number) {
   if (!leisureSpots.length) return;
   for (const bot of bots.values()) {
-    if (bot.state !== "pause") {
+    if (bot.state !== "pause" && bot.state !== "idle") {
       if (bot.leisureId) {
         bot.leisureId = null;
         bot.leisureUntil = 0;
