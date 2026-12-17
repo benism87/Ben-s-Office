@@ -311,6 +311,6 @@ export function updateIdleLeisure(bots: Map<BotId, BotRuntime>, now: number) {
 }
 
 export function headWorldPosition(bot: BotRuntime, out: THREE.Vector3) {
-  out.set(bot.group.position.x, bot.group.position.y + 1.15, bot.group.position.z);
+  out.set(bot.group.position.x, bot.group.position.y + 1.35, bot.group.position.z);
   return out;
 }
