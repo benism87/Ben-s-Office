@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { getLang, t as tr, type MessageKey } from "../i18n";
 import { DAYLIGHT_PRESETS, type DaylightMode } from "./daylight";
 import { MODULES, MODULE_SIZE, moduleCenter, officeBounds, TEAM, type OfficeModule } from "../team";
@@ -335,6 +336,16 @@ export function createOffice(canvas: HTMLCanvasElement): OfficeHandles {
   renderer.shadowMap.enabled = true;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.screenSpacePanning = true;
+  controls.minZoom = 0.6;
+  controls.maxZoom = 2.5;
+  controls.minPolarAngle = 0.4;
+  controls.maxPolarAngle = 1.3;
+  controls.target.set(centerX, 0.5, centerZ);
+
   const hemi = new THREE.HemisphereLight(0xfff0d0, 0xd4c4a8, 0.85);
   scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xffe4b5, 1.15);
@@ -434,8 +445,14 @@ export function createOffice(canvas: HTMLCanvasElement): OfficeHandles {
     setDashboard: () => {},
     refreshLabels,
     resize,
-    render: () => renderer.render(scene, camera),
-    dispose: () => renderer.dispose(),
+    render: () => {
+      controls.update();
+      renderer.render(scene, camera);
+    },
+    dispose: () => {
+      controls.dispose();
+      renderer.dispose();
+    },
     tick: (dt, now) => {
       for (const anim of sinks.animators) anim(now);
     },
