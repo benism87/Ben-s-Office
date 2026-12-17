@@ -1,8 +1,8 @@
-name = "bot-office"
+name = "ben-s-office"
 main = "src/worker/index.ts"
 compatibility_date = "2025-10-01"
 compatibility_flags = ["nodejs_compat"]
-account_id = "<YOUR_CLOUDFLARE_ACCOUNT_ID>"  # set this, or omit and use wrangler login
+account_id = "d416b8c80e6d73d138f1109dd3c2941d"
 workers_dev = true
 
 [assets]
