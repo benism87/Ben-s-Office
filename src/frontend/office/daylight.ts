@@ -14,26 +14,26 @@ export interface DaylightPreset {
 
 export const DAYLIGHT_PRESETS: Record<DaylightMode, DaylightPreset> = {
   day: {
-    background: 0x0b0e13,
-    hemiSky: 0xfff7ea,
-    hemiGround: 0xc5cdd6,
-    hemi: 0.85,
-    sun: 1.15,
-    sunColor: 0xfff1d6,
-    fill: 0.35,
-    ambient: 0.28,
-    exposure: 1.15,
+    background: 0x1a1510,
+    hemiSky: 0xfff0d0,
+    hemiGround: 0xd4c4a8,
+    hemi: 0.9,
+    sun: 1.2,
+    sunColor: 0xffe4b5,
+    fill: 0.4,
+    ambient: 0.35,
+    exposure: 1.2,
   },
   night: {
-    background: 0x05070b,
-    hemiSky: 0x7f93c9,
-    hemiGround: 0x1b2233,
-    hemi: 0.55,
-    sun: 0.25,
-    sunColor: 0x9db4ff,
-    fill: 0.2,
-    ambient: 0.32,
-    exposure: 1.0,
+    background: 0x0a0810,
+    hemiSky: 0x4a3a6a,
+    hemiGround: 0x2a2018,
+    hemi: 0.6,
+    sun: 0.4,
+    sunColor: 0xffb86a,
+    fill: 0.3,
+    ambient: 0.4,
+    exposure: 1.05,
   },
 };
 
@@ -43,7 +43,6 @@ export function isDaylightMode(value: unknown): value is DaylightMode {
   return value === "day" || value === "night";
 }
 
-/** Saved choice wins; otherwise the local hour decides (night from 19:00 to 06:59). */
 export function resolveDaylight(saved: string | null | undefined, hour: number): DaylightMode {
   if (isDaylightMode(saved)) return saved;
   return hour >= 19 || hour < 7 ? "night" : "day";
