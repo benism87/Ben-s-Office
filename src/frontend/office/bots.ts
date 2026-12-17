@@ -70,7 +70,6 @@ function buildBlob(member: TeamMember): THREE.Group {
   const bodyColor = member.color;
   const skin = 0xffdbac;
 
-  // Legs
   const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.08, 0.42, 8), matte(0x1e293b));
   legL.position.set(-0.09, 0.21, 0);
   g.add(legL);
@@ -78,12 +77,10 @@ function buildBlob(member: TeamMember): THREE.Group {
   legR.position.x = 0.09;
   g.add(legR);
 
-  // Torso
   const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.38, 10), matte(bodyColor));
   torso.position.y = 0.58;
   g.add(torso);
 
-  // Arms
   const armL = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.05, 0.36, 8), matte(skin));
   armL.position.set(-0.22, 0.58, 0);
   armL.rotation.z = 0.15;
@@ -93,12 +90,10 @@ function buildBlob(member: TeamMember): THREE.Group {
   armR.rotation.z = -0.15;
   g.add(armR);
 
-  // Head
   const head = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 10), matte(skin));
   head.position.y = 0.92;
   g.add(head);
 
-  // Eyes
   const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.025, 6, 6), matte(0x1e293b));
   eyeL.position.set(-0.055, 0.94, 0.13);
   g.add(eyeL);
@@ -106,7 +101,6 @@ function buildBlob(member: TeamMember): THREE.Group {
   eyeR.position.x = 0.055;
   g.add(eyeR);
 
-  // Simple hair
   const hair = new THREE.Mesh(new THREE.SphereGeometry(0.15, 10, 8, 0, Math.PI * 2, 0, Math.PI / 2), matte(0x3f2e1f));
   hair.position.y = 0.98;
   g.add(hair);
@@ -134,7 +128,7 @@ function sendToLeisure(bot: BotRuntime, now = performance.now()) {
   const spot = leisureSpots[Math.floor(Math.random() * leisureSpots.length)];
   bot.target.set(spot.x, 0, spot.z);
   bot.leisureId = spot.id;
-  bot.leisureUntil = now + 12000 + Math.random() * 18000;
+  bot.leisureUntil = now + 15000 + Math.random() * 20000;
 }
 
 export function createBots(scene: THREE.Scene): Map<BotId, BotRuntime> {
@@ -167,20 +161,17 @@ export function onBotStatus(fn: typeof statusListener) {
 }
 
 export function applyBotStatus(bot: BotRuntime, state: VisualState, text: string, scene: THREE.Scene, opts: { handoff?: boolean } = {}) {
-  const prev = bot.state;
   bot.state = state;
   bot.text = text;
   statusListener?.(bot, state, text);
   bot.handoff = !!opts.handoff;
 
+  // Only idle/pause bots roam. Everyone else goes to their desk.
   if (state === "pause" || state === "idle") {
-    if (prev !== state || !bot.leisureId) {
-      sendToLeisure(bot);
-    }
-    return;
+    sendToLeisure(bot);
+  } else {
+    sendToDesk(bot);
   }
-
-  sendToDesk(bot);
 }
 
 export function updateBotMotion(bot: BotRuntime, dt: number) {
@@ -204,10 +195,12 @@ export function updateBotMotion(bot: BotRuntime, dt: number) {
 export function updateIdleLeisure(bots: Map<BotId, BotRuntime>, now: number) {
   if (!leisureSpots.length) return;
   for (const bot of bots.values()) {
+    // Strict: only idle or pause may roam
     if (bot.state !== "pause" && bot.state !== "idle") {
       if (bot.leisureId) {
         bot.leisureId = null;
         bot.leisureUntil = 0;
+        sendToDesk(bot);
       }
       continue;
     }
