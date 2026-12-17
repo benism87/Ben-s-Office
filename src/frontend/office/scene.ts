@@ -193,11 +193,6 @@ function woodCabinet(x: number, z: number): THREE.Group {
   return g;
 }
 
-function addWindow(scene: THREE.Scene, x: number, y: number, z: number, w: number, h: number) {
-  scene.add(box(w + 0.08, h + 0.08, 0.06, 0x4a4035, x, y, z));
-  scene.add(box(w, h, 0.02, 0x6a8ab0, x, y, z + 0.02, { transparent: true, opacity: 0.45, roughness: 0.05, metalness: 0.3, emissive: 0x223344, emissiveIntensity: 0.3 }));
-}
-
 function buildModuleDecor(scene: THREE.Scene, mod: OfficeModule, dash: { canvas: HTMLCanvasElement; tex: THREE.CanvasTexture } | undefined, sinks: { serverLights: THREE.Mesh[]; researchScreens: THREE.Mesh[]; animators: Array<(t: number) => void> }) {
   const c = moduleCenter(mod);
   const half = MODULE_SIZE * 0.35;
@@ -370,14 +365,7 @@ export function createOffice(canvas: HTMLCanvasElement): OfficeHandles {
   floor.receiveShadow = true;
   scene.add(floor);
 
-  const wallH = 2.6;
-  const wallMat = mat(0x3a3530, { roughness: 0.9 });
-  scene.add(new THREE.Mesh(new THREE.BoxGeometry(width + 0.4, wallH, 0.15), wallMat)).position.set(centerX, wallH / 2, bounds.minZ - 0.1);
-  scene.add(new THREE.Mesh(new THREE.BoxGeometry(0.15, wallH, depth + 0.4), wallMat)).position.set(bounds.minX - 0.1, wallH / 2, centerZ);
-
-  addWindow(scene, centerX - 3.5, 1.6, bounds.minZ + 0.05, 1.8, 1.1);
-  addWindow(scene, centerX + 2.5, 1.6, bounds.minZ + 0.05, 1.6, 1.0);
-  addWindow(scene, bounds.minX + 0.05, 1.55, centerZ - 1.5, 1.4, 1.0);
+  // Walls removed for open office
 
   for (const mod of MODULES) {
     const c = moduleCenter(mod);
