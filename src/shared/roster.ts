@@ -1,6 +1,6 @@
 /**
- * Büro-Raster & Team – Single Source of Truth
- * Display names customized for SotSot, Mama (Chief of Staff), PAPA, Presales
+ * Office grid & team – Single Source of Truth
+ * Display names: SotSot, Mama (Chief of Staff), PAPA, REPREP
  */
 
 export const MODULE_SIZE = 3.5;
@@ -19,21 +19,21 @@ export interface OfficeModule {
 }
 
 export const MODULES: OfficeModule[] = [
-  { id: "lead", label: "LEITUNG", col: 0, row: 0, kind: "glass", carpet: 0xb8c2ce },
+  { id: "lead", label: "LEADERSHIP", col: 0, row: 0, kind: "glass", carpet: 0xb8c2ce },
   { id: "atelier", label: "ATELIER", col: 1, row: 0, kind: "desk", carpet: 0xa8bc90 },
   { id: "hq", label: "HQ", col: 2, row: 0, kind: "hq", carpet: 0x8aa4c0 },
-  { id: "network", label: "NETZWERK", col: 3, row: 0, kind: "desk", carpet: 0xb09878 },
+  { id: "network", label: "NETWORK", col: 3, row: 0, kind: "desk", carpet: 0xb09878 },
   { id: "free-1", label: "UPDATES", col: 4, row: 0, kind: "desk", carpet: 0x7a9ab8 },
-  { id: "free-2", label: "SEKRETARIAT", col: 0, row: 1, kind: "desk", carpet: 0xc4a8b0 },
-  { id: "mail", label: "POSTSTELLE", col: 1, row: 1, kind: "desk", carpet: 0x8eabc4 },
-  { id: "research", label: "RECHERCHE", col: 2, row: 1, kind: "research", carpet: 0x5a9a94 },
-  { id: "home", label: "HAUSTECHNIK", col: 3, row: 1, kind: "desk", carpet: 0x8fba9a },
-  { id: "kitchen", label: "KÜCHE", col: 4, row: 1, kind: "kitchen", carpet: 0xa890b8 },
+  { id: "free-2", label: "SECRETARIAT", col: 0, row: 1, kind: "desk", carpet: 0xc4a8b0 },
+  { id: "mail", label: "MAILROOM", col: 1, row: 1, kind: "desk", carpet: 0x8eabc4 },
+  { id: "research", label: "RESEARCH", col: 2, row: 1, kind: "research", carpet: 0x5a9a94 },
+  { id: "home", label: "FACILITIES", col: 3, row: 1, kind: "desk", carpet: 0x8fba9a },
+  { id: "kitchen", label: "KITCHEN", col: 4, row: 1, kind: "kitchen", carpet: 0xa890b8 },
   { id: "lounge-l", label: "LOUNGE", col: 0, row: 2, kind: "lounge", carpet: 0x6e9850 },
   { id: "lounge-r", label: "LOUNGE", col: 1, row: 2, kind: "lounge", carpet: 0x6e9850 },
-  { id: "meeting", label: "BESPRECHUNG", col: 2, row: 2, kind: "meeting", carpet: 0xc2b090 },
-  { id: "workshop", label: "WERKSTATT", col: 3, row: 2, kind: "desk", carpet: 0xb09060 },
-  { id: "free-3", label: "ENTWICKLUNG", col: 4, row: 2, kind: "desk", carpet: 0x6a7e92 },
+  { id: "meeting", label: "MEETING", col: 2, row: 2, kind: "meeting", carpet: 0xc2b090 },
+  { id: "workshop", label: "WORKSHOP", col: 3, row: 2, kind: "desk", carpet: 0xb09060 },
+  { id: "free-3", label: "DEVELOPMENT", col: 4, row: 2, kind: "desk", carpet: 0x6a7e92 },
 ];
 
 export function moduleCenter(mod: OfficeModule): { x: number; z: number } {
@@ -86,7 +86,7 @@ export const AGENT_ALIASES: Record<string, BotId> = {
   netzwerk: "Netzwerk",
   bilder: "Bilder",
   "3d druck": "3D Druck",
-  update: "Update", presales: "Update",
+  update: "Update", presales: "Update", repre: "Update",
   sekretärin: "Sekretärin", mama: "Sekretärin",
   entwicklung: "Entwicklung", papa: "Entwicklung",
 };
@@ -95,7 +95,7 @@ export const TEAM: TeamMember[] = [
   { id: "Jarvis", label: "SotSot", agentUuid: "00000000-0000-4000-8000-000000000001", color: 0x3b82f6, department: "Operations", theme: "lead", accessory: "headset", moduleId: "atelier", loungeModuleId: "lounge-l", loungeOffset: { x: -0.4, z: 0.15 } },
   { id: "Sekretärin", label: "Mama", agentUuid: "00000000-0000-4000-8000-000000000009", color: 0xec4899, department: "Chief of Staff", theme: "secretariat", accessory: "folder", moduleId: "lead", loungeModuleId: "lounge-l", loungeOffset: { x: 0.4, z: 0.15 } },
   { id: "Entwicklung", label: "PAPA", agentUuid: "00000000-0000-4000-8000-000000000010", color: 0x10b981, department: "Events & Sales", theme: "dev", accessory: "code", moduleId: "hq", loungeModuleId: "lounge-r", loungeOffset: { x: -0.3, z: 0.2 } },
-  { id: "Update", label: "Presales", agentUuid: "00000000-0000-4000-8000-000000000008", color: 0xf59e0b, department: "Reporting", theme: "updates", accessory: "refresh", moduleId: "research", loungeModuleId: "lounge-r", loungeOffset: { x: 0.3, z: 0.15 } },
+  { id: "Update", label: "REPREP", agentUuid: "00000000-0000-4000-8000-000000000008", color: 0xf59e0b, department: "Reporting", theme: "updates", accessory: "refresh", moduleId: "research", loungeModuleId: "lounge-r", loungeOffset: { x: 0.3, z: 0.15 } },
 ];
 
 export const KNOWN_AGENTS: readonly string[] = TEAM.map((t) => t.id);
