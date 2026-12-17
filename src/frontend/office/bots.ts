@@ -99,7 +99,6 @@ function accessoryMesh(kind: TeamMember["accessory"]): THREE.Object3D {
     tab.position.set(0.21, 0.47, 0.18);
     g.add(tab);
   } else if (kind === "code") {
-    // angle-bracket chevrons </>
     const left = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.14, 0.03), matte(0xa5b4fc));
     left.position.set(0.18, 0.42, 0.16);
     left.rotation.z = 0.45;
@@ -124,31 +123,63 @@ function accessoryMesh(kind: TeamMember["accessory"]): THREE.Object3D {
   return g;
 }
 
-/** Dumpling-style blob bot with large white eyes */
 function buildBlob(member: TeamMember): THREE.Group {
   const g = new THREE.Group();
   const bodyMat = matte(member.color);
-  const body = new THREE.Mesh(new THREE.SphereGeometry(0.34, 24, 18), bodyMat);
-  body.scale.set(1.08, 1.12, 1.02);
-  body.position.y = 0.38;
-  body.castShadow = true;
-  g.add(body);
-  const base = new THREE.Mesh(new THREE.SphereGeometry(0.3, 20, 14), bodyMat);
-  base.scale.set(1.15, 0.5, 1.1);
-  base.position.y = 0.15;
-  base.castShadow = true;
-  g.add(base);
-  // Large white eyes (Vorbild)
-  const eyeWhite = matte(0xffffff, { roughness: 0.45 });
-  const pupil = matte(0x1e293b, { roughness: 0.5 });
-  for (const sx of [-0.1, 0.1]) {
-    const ew = new THREE.Mesh(new THREE.SphereGeometry(0.095, 14, 12), eyeWhite);
-    ew.position.set(sx, 0.48, 0.28);
-    g.add(ew);
-    const p = new THREE.Mesh(new THREE.SphereGeometry(0.042, 10, 8), pupil);
-    p.position.set(sx, 0.48, 0.36);
+  const skin = matte(0xffd7b5, { roughness: 0.65 });
+  const dark = matte(0x2a2a2a);
+
+  const legGeo = new THREE.CylinderGeometry(0.07, 0.08, 0.38, 10);
+  const leftLeg = new THREE.Mesh(legGeo, dark);
+  leftLeg.position.set(-0.09, 0.19, 0);
+  leftLeg.castShadow = true;
+  g.add(leftLeg);
+  const rightLeg = new THREE.Mesh(legGeo, dark);
+  rightLeg.position.set(0.09, 0.19, 0);
+  rightLeg.castShadow = true;
+  g.add(rightLeg);
+
+  const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.42, 12), bodyMat);
+  torso.position.y = 0.52;
+  torso.castShadow = true;
+  g.add(torso);
+
+  const armGeo = new THREE.CylinderGeometry(0.05, 0.055, 0.32, 8);
+  const leftArm = new THREE.Mesh(armGeo, bodyMat);
+  leftArm.position.set(-0.22, 0.52, 0);
+  leftArm.rotation.z = 0.25;
+  leftArm.castShadow = true;
+  g.add(leftArm);
+  const rightArm = new THREE.Mesh(armGeo, bodyMat);
+  rightArm.position.set(0.22, 0.52, 0);
+  rightArm.rotation.z = -0.25;
+  rightArm.castShadow = true;
+  g.add(rightArm);
+
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 12), skin);
+  head.position.y = 0.82;
+  head.castShadow = true;
+  g.add(head);
+
+  const eyeWhite = matte(0xffffff, { roughness: 0.4 });
+  const pupil = matte(0x1a1a1a);
+  for (const sx of [-0.06, 0.06]) {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 8), eyeWhite);
+    eye.position.set(sx, 0.84, 0.15);
+    g.add(eye);
+    const p = new THREE.Mesh(new THREE.SphereGeometry(0.02, 8, 6), pupil);
+    p.position.set(sx, 0.84, 0.19);
     g.add(p);
   }
+
+  const hair = new THREE.Mesh(
+    new THREE.SphereGeometry(0.19, 12, 10),
+    matte(0x3a2a1a, { roughness: 0.8 }),
+  );
+  hair.scale.set(1, 0.55, 1);
+  hair.position.y = 0.92;
+  g.add(hair);
+
   g.add(accessoryMesh(member.accessory));
   return g;
 }
@@ -176,7 +207,6 @@ function sendToDesk(bot: BotRuntime) {
 }
 
 function sendToLeisure(bot: BotRuntime, now = performance.now()) {
-  // Prefer coffee for pause; fall back to any leisure / lounge offset
   const spot = pickLeisureSpot("coffee") ?? pickLeisureSpot();
   if (spot) {
     bot.leisureId = spot.id;
@@ -207,7 +237,7 @@ export function createBots(scene: THREE.Scene): Map<BotId, BotRuntime> {
       text: "",
       target: new THREE.Vector3(desk.x, 0, desk.z + 0.55),
       walking: false,
-      seated: true,
+      seated: false,
       handoff: false,
       leisureId: null,
       leisureUntil: 0,
@@ -219,7 +249,6 @@ export function createBots(scene: THREE.Scene): Map<BotId, BotRuntime> {
 type StatusListener = (bot: BotRuntime, state: VisualState, text: string) => void;
 let statusListener: StatusListener | null = null;
 
-/** Registers one observer that sees every applyBotStatus call (used by the activity feed). */
 export function onBotStatus(fn: StatusListener | null) {
   statusListener = fn;
 }
@@ -238,14 +267,12 @@ export function applyBotStatus(
   bot.handoff = !!opts.handoff;
 
   if (state === "pause") {
-    // Only pause may leave the desk for kitchen / lounge / meeting.
     if (prev !== "pause" || !bot.leisureId) {
       sendToLeisure(bot);
     }
     return;
   }
 
-  // working | waiting | error | done | idle → own desk
   sendToDesk(bot);
 }
 
@@ -260,7 +287,6 @@ export function updateBotMotion(bot: BotRuntime, dt: number) {
     g.position.x += (dx / dist) * step;
     g.position.z += (dz / dist) * step;
     g.rotation.y = Math.atan2(dx, dz);
-    g.position.y = prefersReducedMotion() ? 0 : Math.abs(Math.sin(performance.now() * 0.012)) * 0.04;
   } else {
     bot.walking = false;
     g.position.y = bot.state === "idle" || bot.state === "pause" ? 0.02 : 0;
@@ -268,10 +294,6 @@ export function updateBotMotion(bot: BotRuntime, dt: number) {
   }
 }
 
-/**
- * Only bots in `pause` may occupy leisure spots (kitchen / lounge / meeting).
- * No automatic breaks for idle/done — strictly rule-based.
- */
 export function updateIdleLeisure(bots: Map<BotId, BotRuntime>, now: number) {
   if (!leisureSpots.length) return;
   for (const bot of bots.values()) {
@@ -284,7 +306,6 @@ export function updateIdleLeisure(bots: Map<BotId, BotRuntime>, now: number) {
     }
     if (bot.walking) continue;
     if (bot.leisureId && now < bot.leisureUntil) continue;
-    // Still on pause: hop to another leisure spot
     sendToLeisure(bot, now);
   }
 }
