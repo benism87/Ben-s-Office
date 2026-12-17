@@ -11,7 +11,7 @@ export default defineConfig(({ mode }) => {
   return {
     root: resolve(rootDir, "src/frontend"),
     publicDir: resolve(rootDir, "public"),
-    base: demo ? "/bot-office/" : "/",
+    base: demo ? "/Ben-s-Office/" : "/",
     build: {
       outDir: resolve(rootDir, demo ? "dist-demo" : "dist"),
       emptyOutDir: true,
