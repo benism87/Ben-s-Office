@@ -46,11 +46,6 @@ function woodFloorTexture(): THREE.CanvasTexture {
     const shade = 200 + ((y * 11) % 30);
     ctx.fillStyle = `rgb(${shade},${shade - 35},${shade - 75})`;
     ctx.fillRect(0, y, 512, 34);
-    ctx.strokeStyle = "rgba(110,70,35,0.25)";
-    ctx.beginPath();
-    ctx.moveTo(0, y + 34);
-    ctx.lineTo(512, y + 34);
-    ctx.stroke();
   }
   const tex = new THREE.CanvasTexture(c);
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
@@ -98,18 +93,18 @@ function carpetLabel(getText: () => string, free = false): THREE.Mesh {
 function plant(x: number, z: number, scale = 1): THREE.Group {
   const g = new THREE.Group();
   const pot = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.14 * scale, 0.18 * scale, 0.2 * scale, 12),
+    new THREE.CylinderGeometry(0.15 * scale, 0.19 * scale, 0.22 * scale, 12),
     mat(0xb8956a, { roughness: 0.7 }),
   );
-  pot.position.y = 0.1 * scale;
+  pot.position.y = 0.11 * scale;
   pot.castShadow = true;
   g.add(pot);
   const crown = new THREE.Mesh(
-    new THREE.SphereGeometry(0.28 * scale, 16, 12),
+    new THREE.SphereGeometry(0.3 * scale, 16, 12),
     mat(0x4a7c3f, { roughness: 0.75 }),
   );
-  crown.position.y = 0.42 * scale;
-  crown.scale.set(1.1, 1.0, 1.1);
+  crown.position.y = 0.45 * scale;
+  crown.scale.set(1.15, 1.05, 1.15);
   crown.castShadow = true;
   g.add(crown);
   g.position.set(x, 0, z);
@@ -118,15 +113,15 @@ function plant(x: number, z: number, scale = 1): THREE.Group {
 
 function chair(x: number, z: number, rotY = 0): THREE.Group {
   const g = new THREE.Group();
-  g.add(box(0.38, 0.05, 0.38, 0x2a2a2a, 0, 0.42, 0));
-  g.add(box(0.38, 0.42, 0.05, 0x1a1a1a, 0, 0.65, -0.16));
+  g.add(box(0.42, 0.05, 0.42, 0x2a2a2a, 0, 0.44, 0));
+  g.add(box(0.42, 0.46, 0.05, 0x1a1a1a, 0, 0.68, -0.18));
   for (const [lx, lz] of [
-    [-0.13, -0.13],
-    [0.13, -0.13],
-    [-0.13, 0.13],
-    [0.13, 0.13],
+    [-0.14, -0.14],
+    [0.14, -0.14],
+    [-0.14, 0.14],
+    [0.14, 0.14],
   ] as [number, number][]) {
-    g.add(box(0.035, 0.4, 0.035, 0x3a3a3a, lx, 0.2, lz));
+    g.add(box(0.04, 0.42, 0.04, 0x3a3a3a, lx, 0.21, lz));
   }
   g.position.set(x, 0, z);
   g.rotation.y = rotY;
@@ -135,20 +130,20 @@ function chair(x: number, z: number, rotY = 0): THREE.Group {
 
 function deskWithMonitor(x: number, z: number, rotY = 0): THREE.Group {
   const g = new THREE.Group();
-  g.add(box(1.25, 0.05, 0.62, 0xc4a574, 0, 0.72, 0, { roughness: 0.65 }));
+  g.add(box(1.4, 0.06, 0.7, 0xc4a574, 0, 0.74, 0, { roughness: 0.65 }));
   for (const [lx, lz] of [
-    [-0.52, -0.24],
-    [0.52, -0.24],
-    [-0.52, 0.24],
-    [0.52, 0.24],
+    [-0.58, -0.28],
+    [0.58, -0.28],
+    [-0.58, 0.28],
+    [0.58, 0.28],
   ] as [number, number][]) {
-    g.add(box(0.05, 0.72, 0.05, 0x8b6914, lx, 0.36, lz));
+    g.add(box(0.055, 0.74, 0.055, 0x8b6914, lx, 0.37, lz));
   }
-  g.add(box(0.52, 0.36, 0.04, 0x1e293b, 0, 1.05, -0.22));
+  g.add(box(0.58, 0.4, 0.04, 0x1e293b, 0, 1.08, -0.24));
   g.add(
-    box(0.44, 0.28, 0.02, 0x0f172a, 0, 1.05, -0.19, {
+    box(0.5, 0.32, 0.02, 0x0f172a, 0, 1.08, -0.21, {
       emissive: 0x1a2332,
-      emissiveIntensity: 0.45,
+      emissiveIntensity: 0.5,
     }),
   );
   g.position.set(x, 0, z);
@@ -158,12 +153,12 @@ function deskWithMonitor(x: number, z: number, rotY = 0): THREE.Group {
 
 function serverRack(x: number, z: number): THREE.Group {
   const g = new THREE.Group();
-  g.add(box(0.55, 1.55, 0.45, 0x1e293b, 0, 0.78, 0));
+  g.add(box(0.6, 1.65, 0.5, 0x1e293b, 0, 0.82, 0));
   for (let i = 0; i < 6; i++) {
     g.add(
-      box(0.48, 0.06, 0.02, 0x22c55e, 0, 0.35 + i * 0.2, 0.23, {
+      box(0.52, 0.06, 0.02, 0x22c55e, 0, 0.38 + i * 0.21, 0.25, {
         emissive: 0x16a34a,
-        emissiveIntensity: 0.55,
+        emissiveIntensity: 0.6,
       }),
     );
   }
@@ -174,46 +169,46 @@ function serverRack(x: number, z: number): THREE.Group {
 function glassPanel(w: number, h: number, d: number, x: number, y: number, z: number): THREE.Mesh {
   return box(w, h, d, 0xb8d4ea, x, y, z, {
     transparent: true,
-    opacity: 0.32,
-    roughness: 0.12,
-    metalness: 0.12,
+    opacity: 0.3,
+    roughness: 0.1,
+    metalness: 0.15,
     depthWrite: false,
   });
 }
 
 function sofa(x: number, z: number, rotY = 0): THREE.Group {
   const g = new THREE.Group();
-  g.add(box(1.5, 0.35, 0.7, 0x5a6a7a, 0, 0.28, 0));
-  g.add(box(1.5, 0.45, 0.18, 0x4a5a6a, 0, 0.55, -0.26));
-  g.add(box(0.18, 0.35, 0.7, 0x4a5a6a, -0.66, 0.4, 0));
-  g.add(box(0.18, 0.35, 0.7, 0x4a5a6a, 0.66, 0.4, 0));
+  g.add(box(1.65, 0.38, 0.75, 0x5a6a7a, 0, 0.3, 0));
+  g.add(box(1.65, 0.5, 0.2, 0x4a5a6a, 0, 0.58, -0.28));
+  g.add(box(0.2, 0.38, 0.75, 0x4a5a6a, -0.72, 0.42, 0));
+  g.add(box(0.2, 0.38, 0.75, 0x4a5a6a, 0.72, 0.42, 0));
   g.position.set(x, 0, z);
   g.rotation.y = rotY;
   return g;
 }
 
 function pouf(x: number, z: number, color = 0xef4444): THREE.Mesh {
-  const m = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.35, 0.45), mat(color, { roughness: 0.85 }));
-  m.position.set(x, 0.18, z);
+  const m = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.38, 0.48), mat(color, { roughness: 0.85 }));
+  m.position.set(x, 0.19, z);
   m.castShadow = true;
   return m;
 }
 
-function roundTable(x: number, z: number, r = 0.7): THREE.Group {
+function roundTable(x: number, z: number, r = 0.75): THREE.Group {
   const g = new THREE.Group();
-  const top = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.05, 24), mat(0xc4a574, { roughness: 0.55 }));
-  top.position.y = 0.72;
+  const top = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.055, 24), mat(0xc4a574, { roughness: 0.55 }));
+  top.position.y = 0.74;
   top.castShadow = true;
   g.add(top);
-  g.add(box(0.1, 0.7, 0.1, 0x8b6914, 0, 0.35, 0));
+  g.add(box(0.11, 0.72, 0.11, 0x8b6914, 0, 0.36, 0));
   g.position.set(x, 0, z);
   return g;
 }
 
 function whiteboard(x: number, z: number, rotY = 0): THREE.Group {
   const g = new THREE.Group();
-  g.add(box(1.1, 1.4, 0.08, 0xf1f5f9, 0, 1.0, 0));
-  g.add(box(1.15, 0.08, 0.1, 0x94a3b8, 0, 0.28, 0));
+  g.add(box(1.2, 1.5, 0.08, 0xf1f5f9, 0, 1.05, 0));
+  g.add(box(1.25, 0.08, 0.1, 0x94a3b8, 0, 0.3, 0));
   g.position.set(x, 0, z);
   g.rotation.y = rotY;
   return g;
@@ -221,9 +216,9 @@ function whiteboard(x: number, z: number, rotY = 0): THREE.Group {
 
 function filingCabinet(x: number, z: number, color = 0x6b7c4a): THREE.Group {
   const g = new THREE.Group();
-  g.add(box(0.7, 1.2, 0.45, color, 0, 0.6, 0));
+  g.add(box(0.75, 1.3, 0.48, color, 0, 0.65, 0));
   for (let i = 0; i < 3; i++) {
-    g.add(box(0.55, 0.04, 0.02, 0x4a5635, 0, 0.35 + i * 0.28, 0.23));
+    g.add(box(0.58, 0.04, 0.02, 0x4a5635, 0, 0.38 + i * 0.3, 0.24));
   }
   g.position.set(x, 0, z);
   return g;
@@ -231,11 +226,25 @@ function filingCabinet(x: number, z: number, color = 0x6b7c4a): THREE.Group {
 
 function woodCabinet(x: number, z: number): THREE.Group {
   const g = new THREE.Group();
-  g.add(box(0.9, 1.0, 0.4, 0xa67c52, 0, 0.5, 0, { roughness: 0.7 }));
-  g.add(box(0.02, 0.7, 0.02, 0x78716c, -0.2, 0.55, 0.21));
-  g.add(box(0.02, 0.7, 0.02, 0x78716c, 0.2, 0.55, 0.21));
+  g.add(box(0.95, 1.05, 0.42, 0xa67c52, 0, 0.52, 0, { roughness: 0.7 }));
+  g.add(box(0.02, 0.75, 0.02, 0x78716c, -0.22, 0.58, 0.22));
+  g.add(box(0.02, 0.75, 0.02, 0x78716c, 0.22, 0.58, 0.22));
   g.position.set(x, 0, z);
   return g;
+}
+
+function addWindow(scene: THREE.Scene, x: number, y: number, z: number, w: number, h: number) {
+  const frame = box(w + 0.08, h + 0.08, 0.06, 0x4a4035, x, y, z);
+  scene.add(frame);
+  const glass = box(w, h, 0.02, 0x6a8ab0, x, y, z + 0.02, {
+    transparent: true,
+    opacity: 0.45,
+    roughness: 0.05,
+    metalness: 0.3,
+    emissive: 0x223344,
+    emissiveIntensity: 0.3,
+  });
+  scene.add(glass);
 }
 
 function buildModuleDecor(
@@ -262,42 +271,42 @@ function buildModuleDecor(
     sinks.serverLights.push(...wp.serverLights);
     sinks.researchScreens.push(...wp.screens);
     sinks.animators.push(...wp.animators);
-    scene.add(plant(c.x + (mod.col % 2 === 0 ? 1.2 : -1.2), c.z - 1.05, 0.7));
+    scene.add(plant(c.x + (mod.col % 2 === 0 ? 1.3 : -1.3), c.z - 1.1, 0.75));
     return;
   }
 
   if (mod.kind === "hq") {
     scene.add(deskWithMonitor(c.x - 0.5, c.z + 0.3, 0));
-    scene.add(chair(c.x - 0.5, c.z + 0.9, Math.PI));
+    scene.add(chair(c.x - 0.5, c.z + 0.95, Math.PI));
     if (dash) {
-      const panel = box(2.2, 1.3, 0.08, 0x1e293b, 0, 1.4, 0);
+      const panel = box(2.3, 1.4, 0.08, 0x1e293b, 0, 1.45, 0);
       const screen = new THREE.Mesh(
-        new THREE.PlaneGeometry(2.0, 1.15),
+        new THREE.PlaneGeometry(2.1, 1.2),
         new THREE.MeshBasicMaterial({ map: dash.tex, toneMapped: false }),
       );
-      screen.position.set(0, 1.4, 0.05);
+      screen.position.set(0, 1.45, 0.05);
       const grp = new THREE.Group();
       grp.add(panel);
       grp.add(screen);
       grp.position.set(c.x + 0.3, 0, c.z - half - 0.05);
       scene.add(grp);
     }
-    const rack = serverRack(c.x - 1.35, c.z - 0.85);
+    const rack = serverRack(c.x - 1.4, c.z - 0.9);
     scene.add(rack);
     for (const led of rack.children) {
       if ((led as THREE.Mesh).isMesh && (led as THREE.Mesh).position.z > 0.2)
         sinks.serverLights.push(led as THREE.Mesh);
     }
-    scene.add(plant(c.x + 1.2, c.z + 1.0, 0.75));
+    scene.add(plant(c.x + 1.3, c.z + 1.05, 0.8));
   } else if (mod.kind === "meeting") {
-    scene.add(roundTable(c.x, c.z, 0.75));
+    scene.add(roundTable(c.x, c.z, 0.8));
     for (let i = 0; i < 4; i++) {
       const a = (i / 4) * Math.PI * 2 + 0.4;
-      scene.add(chair(c.x + Math.cos(a) * 1.05, c.z + Math.sin(a) * 1.05, a + Math.PI));
+      scene.add(chair(c.x + Math.cos(a) * 1.1, c.z + Math.sin(a) * 1.1, a + Math.PI));
     }
-    scene.add(whiteboard(c.x - 1.0, c.z - 1.45, 0));
-    scene.add(woodCabinet(c.x + 1.15, c.z - 1.35));
-    scene.add(plant(c.x + 1.5, c.z + 1.2, 0.8));
+    scene.add(whiteboard(c.x - 1.05, c.z - 1.5, 0));
+    scene.add(woodCabinet(c.x + 1.2, c.z - 1.4));
+    scene.add(plant(c.x + 1.55, c.z + 1.25, 0.85));
   } else if (mod.kind === "kitchen") {
     const kit = buildKitchen(c.x, c.z);
     scene.add(kit.root);
@@ -305,18 +314,18 @@ function buildModuleDecor(
   } else if (mod.kind === "lounge") {
     if (mod.id === "lounge-l") {
       scene.add(sofa(c.x + 0.3, c.z + 0.2, 0.15));
-      scene.add(pouf(c.x + 1.3, c.z + 0.9, 0xef4444));
-      scene.add(pouf(c.x - 0.5, c.z + 1.0, 0xdc2626));
-      scene.add(roundTable(c.x + 0.5, c.z + 1.15, 0.35));
-      scene.add(plant(c.x - 1.2, c.z - 1.0, 0.9));
-      scene.add(plant(c.x + MODULE_SIZE - 0.3, c.z - 0.9, 0.85));
+      scene.add(pouf(c.x + 1.35, c.z + 0.95, 0xef4444));
+      scene.add(pouf(c.x - 0.55, c.z + 1.05, 0xdc2626));
+      scene.add(roundTable(c.x + 0.55, c.z + 1.2, 0.38));
+      scene.add(plant(c.x - 1.25, c.z - 1.05, 0.95));
+      scene.add(plant(c.x + MODULE_SIZE - 0.35, c.z - 0.95, 0.9));
     } else {
-      scene.add(filingCabinet(c.x + 0.9, c.z - 0.8));
-      scene.add(plant(c.x + 1.2, c.z + 1.0, 0.8));
+      scene.add(filingCabinet(c.x + 0.95, c.z - 0.85));
+      scene.add(plant(c.x + 1.25, c.z + 1.05, 0.85));
     }
   } else if (mod.kind === "free") {
-    scene.add(box(1.0, 0.04, 0.5, 0xe2e8f0, c.x, 0.7, c.z, { transparent: true, opacity: 0.55 }));
-    scene.add(plant(c.x + 1.0, c.z - 0.9, 0.65));
+    scene.add(box(1.05, 0.04, 0.55, 0xe2e8f0, c.x, 0.72, c.z, { transparent: true, opacity: 0.55 }));
+    scene.add(plant(c.x + 1.05, c.z - 0.95, 0.7));
   }
 }
 
@@ -391,24 +400,31 @@ export function createOffice(canvas: HTMLCanvasElement): OfficeHandles {
   const centerZ = (bounds.minZ + bounds.maxZ) / 2;
 
   const camera = new THREE.OrthographicCamera(-width / 2, width / 2, depth / 2, -depth / 2, 0.1, 100);
-  camera.position.set(centerX + 12, 14, centerZ + 12);
-  camera.lookAt(centerX, 0, centerZ);
+  camera.position.set(centerX + 14, 16, centerZ + 14);
+  camera.lookAt(centerX, 0.5, centerZ);
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.shadowMap.enabled = true;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
-  const hemi = new THREE.HemisphereLight(0xfff0d0, 0xd4c4a8, 0.9);
+  const hemi = new THREE.HemisphereLight(0xfff0d0, 0xd4c4a8, 0.85);
   scene.add(hemi);
-  const sun = new THREE.DirectionalLight(0xffe4b5, 1.2);
-  sun.position.set(8, 16, 6);
+  const sun = new THREE.DirectionalLight(0xffe4b5, 1.15);
+  sun.position.set(10, 18, 8);
   sun.castShadow = true;
   scene.add(sun);
-  const fill = new THREE.DirectionalLight(0xfff5e0, 0.4);
-  fill.position.set(-6, 8, -4);
+  const fill = new THREE.DirectionalLight(0xfff5e0, 0.35);
+  fill.position.set(-8, 10, -6);
   scene.add(fill);
-  scene.add(new THREE.AmbientLight(0xfff0d8, 0.35));
+  scene.add(new THREE.AmbientLight(0xfff0d8, 0.32));
+
+  const point1 = new THREE.PointLight(0xffcc88, 0.6, 8);
+  point1.position.set(centerX - 3, 2.2, centerZ - 2);
+  scene.add(point1);
+  const point2 = new THREE.PointLight(0xffaa66, 0.45, 7);
+  point2.position.set(centerX + 4, 2.0, centerZ + 3);
+  scene.add(point2);
 
   const floor = new THREE.Mesh(
     new THREE.PlaneGeometry(width + 1, depth + 1),
@@ -419,10 +435,18 @@ export function createOffice(canvas: HTMLCanvasElement): OfficeHandles {
   floor.receiveShadow = true;
   scene.add(floor);
 
-  const wallH = 2.4;
+  const wallH = 2.6;
   const wallMat = mat(0x3a3530, { roughness: 0.9 });
-  scene.add(new THREE.Mesh(new THREE.BoxGeometry(width + 0.4, wallH, 0.15), wallMat)).position.set(centerX, wallH / 2, bounds.minZ - 0.1);
-  scene.add(new THREE.Mesh(new THREE.BoxGeometry(0.15, wallH, depth + 0.4), wallMat)).position.set(bounds.minX - 0.1, wallH / 2, centerZ);
+  const backWall = new THREE.Mesh(new THREE.BoxGeometry(width + 0.4, wallH, 0.15), wallMat);
+  backWall.position.set(centerX, wallH / 2, bounds.minZ - 0.1);
+  scene.add(backWall);
+  const sideWall = new THREE.Mesh(new THREE.BoxGeometry(0.15, wallH, depth + 0.4), wallMat);
+  sideWall.position.set(bounds.minX - 0.1, wallH / 2, centerZ);
+  scene.add(sideWall);
+
+  addWindow(scene, centerX - 3.5, 1.6, bounds.minZ + 0.05, 1.8, 1.1);
+  addWindow(scene, centerX + 2.5, 1.6, bounds.minZ + 0.05, 1.6, 1.0);
+  addWindow(scene, bounds.minX + 0.05, 1.55, centerZ - 1.5, 1.4, 1.0);
 
   for (const mod of MODULES) {
     const c = moduleCenter(mod);
@@ -445,7 +469,7 @@ export function createOffice(canvas: HTMLCanvasElement): OfficeHandles {
     buildModuleDecor(scene, mod, dash, sinks);
   }
 
-  addWallPlaque(scene, () => "MY BOTS", { x: centerX, y: 1.8, z: bounds.minZ + 0.02, w: 2.2, h: 0.6 });
+  addWallPlaque(scene, () => "MY BOTS", { x: centerX, y: 1.9, z: bounds.minZ + 0.02, w: 2.4, h: 0.65 });
 
   const amenities = createAmenities(scene);
 
@@ -466,7 +490,7 @@ export function createOffice(canvas: HTMLCanvasElement): OfficeHandles {
     const h = canvas.clientHeight;
     renderer.setSize(w, h, false);
     const aspect = w / h;
-    const view = Math.max(width, depth) * 0.62;
+    const view = Math.max(width, depth) * 0.65;
     camera.left = -view * aspect;
     camera.right = view * aspect;
     camera.top = view;
