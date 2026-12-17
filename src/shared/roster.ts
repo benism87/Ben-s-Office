@@ -95,7 +95,7 @@ export const TEAM: TeamMember[] = [
   { id: "Jarvis", label: "SotSot", agentUuid: "00000000-0000-4000-8000-000000000001", color: 0x3b82f6, department: "Operations", theme: "lead", accessory: "headset", moduleId: "atelier", loungeModuleId: "lounge-l", loungeOffset: { x: -0.85, z: 0.4 } },
   { id: "Sekretärin", label: "Mama", agentUuid: "00000000-0000-4000-8000-000000000009", color: 0xec4899, department: "Chief of Staff", theme: "secretariat", accessory: "folder", moduleId: "lead", loungeModuleId: "lounge-l", loungeOffset: { x: 0.65, z: 0.45 } },
   { id: "Entwicklung", label: "PAPA", agentUuid: "00000000-0000-4000-8000-000000000010", color: 0x10b981, department: "Events & Sales", theme: "dev", accessory: "code", moduleId: "hq", loungeModuleId: "lounge-r", loungeOffset: { x: -0.7, z: 0.5 } },
-  { id: "Update", label: "Presales", agentUuid: "00000000-0000-4000-8000-000000000008", color: 0xf59e0b, department: "Reporting", theme: "updates", accessory: "refresh", moduleId: "free-1", loungeModuleId: "lounge-r", loungeOffset: { x: 0.85, z: -0.55 } },
+  { id: "Update", label: "Presales", agentUuid: "00000000-0000-4000-8000-000000000008", color: 0xf59e0b, department: "Reporting", theme: "updates", accessory: "refresh", moduleId: "network", loungeModuleId: "lounge-r", loungeOffset: { x: 0.4, z: 0.3 } },
 ];
 
 export const KNOWN_AGENTS: readonly string[] = TEAM.map((t) => t.id);
